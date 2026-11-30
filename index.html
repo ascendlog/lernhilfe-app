@@ -1153,7 +1153,7 @@ function answerHtml(t, idx, s, locked) {
         return `<label class="opt ${cls}"><input type="radio" name="tf" data-k="tf" value="${v}" ${on ? 'checked' : ''} ${dis}><span class="ltr" aria-hidden="true">${ic}</span><span>${l}</span></label>`;
       }).join('') + '</div>';
     case 'kurz':
-      return `<div class="kurz"><input type="text" class="txt ${locked ? (ev.got ? 'ok' : 'bad') : ''}" data-k="kurz" value="${esc(a || '')}" ${dis} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Antwort">${t.einheit ? `<span class="unit">${esc(t.einheit)}</span>` : ''}</div>`;
+      return `<div class="kurz"><input type="text" class="txt ${locked ? (ev.got ? 'ok' : 'bad') : ''}" data-k="kurz" value="${esc(a || '')}" ${dis} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Antwort">${t.einheit ? `<span class="unit">${esc(t.einheit)}</span>` : ''}</div>`;
     case 'luecke': {
       let gi = 0;
       const body = segs(t).map(sg => {
@@ -1162,7 +1162,7 @@ function answerHtml(t, idx, s, locked) {
         if (dragMode(t)) return `<button type="button" class="gap drop ${cls} ${v ? 'filled' : ''} ${!locked && actGap === i ? 'act' : ''}" data-k="dz" data-i="${i}" ${dis} aria-label="Lücke ${i + 1}: ${v ? esc(v) : 'leer'}">${v ? esc(v) : '&nbsp;'}</button>`;
         if (t.auswahl) return `<select class="gap ${cls}" data-k="gap" data-i="${i}" ${dis} aria-label="Lücke ${i + 1}"><option value="">…</option>${t.auswahl.map(o => `<option value="${esc(o)}" ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
         const w = Math.max(5, Math.max(...sg.ans.map(x => x.length)) + 2);
-        return `<input type="text" class="gap ${cls}" data-k="gap" data-i="${i}" value="${esc(v)}" style="width:${w}ch" ${dis} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Lücke ${i + 1}">`;
+        return `<input type="text" class="gap ${cls}" data-k="gap" data-i="${i}" value="${esc(v)}" style="width:${w}ch" ${dis} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Lücke ${i + 1}">`;
       }).join('');
       if (dragMode(t)) {
         const words = s.shuf[idx] || (s.shuf[idx] = shuffle(bankWords(t))); const used = new Set((a || []).filter(Boolean));
@@ -1226,7 +1226,7 @@ function feedbackHtml(t, idx, s, p) {
   const r = taskScore(p, s, idx);
   const cls = r.got >= r.max ? 'ok' : r.got > 0 ? 'part' : 'bad';
   const head = r.got >= r.max ? '✓ Richtig!' : r.got > 0 ? `Fast: ${+r.got.toFixed(1)} von ${r.max} Punkten` : '✗ Nicht ganz.';
-  return `<div class="fb ${cls}" id="fb"><h3>${head}${chip}</h3>${r.got < r.max ? `<div class="sol"><strong>Richtig wäre:</strong>${solutionHtml(t)}</div>` : ''}${t.info ? `<p>💡 ${inl(t.info)}</p>` : ''}${r.got < r.max ? lesenHtml(t, p) : ''}</div>`;
+  return `<div class="fb ${cls}" id="fb"><h3>${head}${chip}</h3>${r.got < r.max ? `<div class="sol"><strong>Richtig wäre:</strong> ${solutionHtml(t)}</div>` : ''}${t.info ? `<p>💡 ${inl(t.info)}</p>` : ''}${r.got < r.max ? lesenHtml(t, p) : ''}</div>`;
 }
 function navHtml(t, idx, s) {
   const last = s.pos === s.order.length - 1; const checked = !!s.checked[idx];
